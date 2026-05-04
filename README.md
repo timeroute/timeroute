@@ -1,6 +1,26 @@
-### Hi there 👋
+# Hi there 👋
 
-- 🔭 I’m currently working on $HOME
-- 🌱 I’m currently learning Web and GIS
-- 📫 How to reach me: chinesejar@gmail.com
+我是 **Jar**，一名对 **Web 开发** 和 **GIS（地理信息系统）** 感兴趣的开发者。
+
+## 👨‍💻 关于我
+
+- 🔭 当前关注：将地图能力与现代 Web 应用结合
+- 🌱 正在学习：前端工程化、空间数据处理、可视化表达
+- 🧭 兴趣方向：地图应用、开发效率工具、开源协作
 - 😄 Pronouns: He/Him
+
+## 🛠️ 技术栈
+
+- **前端**：HTML / CSS / JavaScript
+- **GIS**：空间数据基础、Web 地图开发
+- **工具**：Git / GitHub
+
+## 📌 近期目标
+
+- 构建一个完整的 Web GIS 小项目
+- 沉淀可复用的前端组件与地图交互模块
+- 持续输出学习笔记与实践总结
+
+## 📫 联系方式
+
+- Email: **chinesejar@gmail.com**
