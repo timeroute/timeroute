@@ -4,7 +4,7 @@
 
 > 敦兮其若朴，旷兮其若谷
 
-个人网站：[zhujia.me](https://zhujia.me)
+个人网站：[zhujia.spaceroute.cn](https://zhujia.spaceroute.cn)
 
 ## 关于我
 
@@ -37,5 +37,5 @@
 
 ## 联系
 
-- 网站：[zhujia.me](https://zhujia.me)
+- 网站：[zhujia.spaceroute.cn](https://zhujia.spaceroute.cn)
 - Email：[chinesejar@gmail.com](mailto:chinesejar@gmail.com)
