@@ -2,39 +2,50 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <meta http-equiv="Cache-Control" content="no-cache" />
-    <title>朱嘉</title>
+    <title>朱嘉 · Jar — Web 地图与可视化</title>
     <!-- site: zhujia.spaceroute.cn -->
     <meta
       name="description"
-      content="朱嘉在北京做 Web 地图和可视化。公开作品包括 MapVue、WSLc Desktop 和 sciview。"
+      content="朱嘉（Jar / @timeroute），在北京做 Web 地图和可视化：Vue 3 地图组件、Rust 桌面工具与科学数据工具。"
     />
     <link rel="canonical" href="https://zhujia.spaceroute.cn/" />
-    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="theme-color" content="#f3f6f2" />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="朱嘉" />
+    <meta property="og:title" content="朱嘉 · Jar — Web 地图与可视化" />
     <meta
       property="og:description"
-      content="朱嘉在北京做 Web 地图和可视化。公开作品包括 MapVue、WSLc Desktop 和 sciview。"
+      content="朱嘉（Jar / @timeroute），在北京做 Web 地图和可视化：Vue 3 地图组件、Rust 桌面工具与科学数据工具。"
     />
     <meta property="og:url" content="https://zhujia.spaceroute.cn/" />
+    <meta property="og:image" content="https://zhujia.spaceroute.cn/avatar.jpg" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
+    <script>
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (e) {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "朱嘉",
-        "alternateName": ["Zhu Jia", "Jar"],
+        "alternateName": ["Zhu Jia", "Jar", "绿岸公式"],
         "url": "https://zhujia.spaceroute.cn/",
+        "image": "https://zhujia.spaceroute.cn/avatar.jpg",
         "email": "chinesejar@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -46,109 +57,411 @@
     </script>
   </head>
   <body>
-    <div class="sheet">
-      <header class="identity">
+    <a class="skip" href="#main">跳到正文</a>
+
+    <header class="hero">
+      <svg class="contours" viewBox="0 0 760 520" aria-hidden="true">
+        <path d="M380 40 C520 10 700 90 720 230 C740 370 600 480 430 490 C260 500 90 430 60 300 C30 170 220 70 380 40 Z" />
+        <path d="M385 95 C500 72 645 135 660 245 C675 355 565 435 430 442 C295 449 150 395 125 292 C100 190 260 118 385 95 Z" />
+        <path d="M390 150 C478 133 590 178 600 258 C610 338 528 392 428 396 C328 400 212 360 192 284 C172 208 298 167 390 150 Z" />
+        <path d="M395 202 C455 190 532 220 538 268 C544 316 488 350 425 352 C362 354 276 326 262 278 C248 230 332 214 395 202 Z" />
+        <path d="M398 248 C436 240 480 256 484 282 C488 308 455 326 420 326 C385 326 338 310 332 282 C326 254 358 256 398 248 Z" />
+      </svg>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色">
+        ◐ <span id="themeLabel">深色</span>
+      </button>
+
+      <div class="wrap hero-grid">
         <div>
-          <h1>朱嘉</h1>
-          <p class="place">北京</p>
-          <p class="bio">
-            做 Web 地图和可视化。<br />
-            地图组件用 Vue，桌面工具用 Rust。
+          <div class="coord">
+            <span><b>39.9042° N</b> · <b>116.4074° E</b></span>
+            <span>北京 · BEIJING</span>
+            <span>HE / HIM</span>
+          </div>
+          <h1>朱嘉<span class="en">JAR</span></h1>
+          <div class="alias">
+            绿岸公式 ·
+            <a href="https://github.com/timeroute" target="_blank" rel="noopener noreferrer">@timeroute</a>
+            on GitHub
+          </div>
+          <p class="lede">
+            你好，我是 Jar。在北京做 <strong>Web 地图</strong> 和 <strong>可视化</strong>——主要做两件事：把地图引擎收成可复用的
+            Vue 组件，以及用 Rust 写桌面工具。
           </p>
-          <p class="quote">敦兮其若朴，旷兮其若谷</p>
+          <blockquote class="quote">敦兮其若朴，旷兮其若谷<small>——《道德经》</small></blockquote>
+          <div class="hero-actions">
+            <a class="btn primary" href="https://github.com/timeroute" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              GitHub 主页
+            </a>
+            <a class="btn" href="#projects">查看项目</a>
+            <a class="btn" href="#contact">联系我</a>
+          </div>
+          <nav class="anchors" aria-label="本页导航">
+            <a href="#doing">在做什么</a>
+            <a href="#projects">项目</a>
+            <a href="#stack">技术栈</a>
+            <a href="#track">轨迹</a>
+          </nav>
         </div>
-        <nav class="contact" aria-label="联系">
-          <a href="https://github.com/timeroute" rel="noopener noreferrer">GitHub</a>
-          <a href="mailto:chinesejar@gmail.com">chinesejar@gmail.com</a>
-        </nav>
-      </header>
 
-      <main>
-        <h2 class="visually-hidden">作品</h2>
-        <ol class="works">
-          <li class="work">
-            <span class="idx">01</span>
-            <div>
-              <h3>
-                <a href="https://github.com/timeroute/mapvue" rel="noopener noreferrer">MapVue</a>
-              </h3>
-              <p>
-                Vue 3 的 Mapbox GL 组件库。地图、数据源和图层都是组件，属性一改，地图跟着更新。
-              </p>
-              <p class="meta">Vue 3 · TypeScript · Mapbox GL</p>
-              <p class="more">
-                <a href="https://mapvue.netlify.app" rel="noopener noreferrer">文档</a>
-                <a href="https://mapvuedemo.netlify.app" rel="noopener noreferrer">示例</a>
-              </p>
+        <figure class="sheet" style="margin: 0">
+          <div class="sheet-head">
+            <span>SHEET · TIMEROUTE</span>
+            <span class="north">
+              <svg viewBox="0 0 12 16" aria-hidden="true">
+                <path d="M6 0 L11 16 L6 11.5 L1 16 Z" fill="currentColor" />
+              </svg>
+              北
+            </span>
+          </div>
+          <img
+            src="./avatar.jpg"
+            alt="朱嘉的 GitHub 头像：一只浑身湿透、站在雪地里的小狐狸"
+            width="460"
+            height="460"
+          />
+          <figcaption class="sheet-foot">
+            <span class="who">朱嘉<small>@timeroute · 绿岸公式</small></span>
+            <span class="scalebar"><span class="bar"><i></i><i></i><i></i><i></i></span>0 ——— 1 km</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <div class="stats" aria-label="GitHub 数据概览">
+          <div class="stat">
+            <div class="num">2015<span class="unit"> 年</span></div>
+            <div class="lab">加入 GitHub</div>
+          </div>
+          <div class="stat">
+            <div class="num">22<span class="unit"> 个</span></div>
+            <div class="lab">公开仓库</div>
+          </div>
+          <div class="stat">
+            <div class="num">★ 108</div>
+            <div class="lab">公开仓库累计 Star</div>
+          </div>
+          <div class="stat">
+            <div class="num">北京</div>
+            <div class="lab">现居地 · Web 地图 / 可视化</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <section id="doing">
+        <div class="sec-head"><span class="no">01</span><h2>在做什么</h2></div>
+        <p class="sec-sub">
+          三条线，互相喂数据：地图组件负责把空间数据画出来，科学数据工具负责把原始数据读进来，桌面工具把这一切装进原生应用里。
+        </p>
+        <div class="threads">
+          <article class="thread">
+            <div class="tag">MAP COMPONENTS</div>
+            <h3>把地图引擎收成 Vue 组件</h3>
+            <p>地图、数据源和图层都是组件，属性一改，地图跟着更新。代表作是 MapVue，新的 mapjar-vue 也在沿这条线走。</p>
+            <div class="tools">
+              Vue 3 · Mapbox GL · WebGL<br />
+              TypeScript · GeoJSON
             </div>
+          </article>
+          <article class="thread">
+            <div class="tag">DESKTOP TOOLS</div>
+            <h3>用 Rust 写桌面工具</h3>
+            <p>目前在做 Windows 上的 WSL 容器管理器 WSLc Desktop，容器、镜像、卷都在一个原生界面里管。</p>
+            <div class="tools">
+              Rust · GPUI<br />
+              Windows · WSL Containers
+            </div>
+          </article>
+          <article class="thread">
+            <div class="tag">SCIENTIFIC DATA</div>
+            <h3>读懂遥感与科学数据</h3>
+            <p>从遥感卫星原始数据解析，到 NetCDF / HDF5 的属性、维度和变量查看与绘图。</p>
+            <div class="tools">
+              NetCDF / HDF5 / GRIB<br />
+              遥感原始数据 · Python
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="sec-head"><span class="no">02</span><h2>项目</h2></div>
+        <p class="sec-sub">从 GitHub 公开仓库里挑的代表作。Star 数为 2026 年 12 月 23 日的快照。</p>
+
+        <div class="filters" role="group" aria-label="按方向筛选项目">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="map" aria-pressed="false">地图</button>
+          <button class="chip" type="button" data-filter="desktop" aria-pressed="false">桌面工具</button>
+          <button class="chip" type="button" data-filter="data" aria-pressed="false">科学数据</button>
+          <button class="chip" type="button" data-filter="other" aria-pressed="false">其他</button>
+        </div>
+        <p class="filter-note" id="filterNote" aria-live="polite">共 8 个项目</p>
+
+        <div class="projects" id="projectGrid">
+          <article class="card wide" data-cat="map">
+            <div class="card-top"><span class="kind">地图组件库 · 代表作</span><span class="stars">★ 22</span></div>
+            <h3>MapVue</h3>
+            <p>
+              Vue 3 + Mapbox GL 组件库。地图、数据源和图层都是组件，属性变化会同步到地图——不用再手动对着地图实例写命令式代码。
+            </p>
+            <div class="meta">TypeScript · 2022 年起</div>
+            <div class="links">
+              <a class="main" href="https://github.com/timeroute/mapvue" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+              <a href="https://mapvue.netlify.app" target="_blank" rel="noopener noreferrer">文档</a>
+              <a href="https://mapvuedemo.netlify.app" target="_blank" rel="noopener noreferrer">在线示例</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="desktop">
+            <div class="card-top"><span class="kind">桌面工具</span><span class="stars">★ 15</span></div>
+            <h3>WSLc Desktop</h3>
+            <p>
+              Windows 上的 WSL 容器桌面管理器，Rust + GPUI 构建。管理容器、镜像和卷，会话与默认
+              <span class="mono">wslc</span> 隔离。
+            </p>
+            <div class="meta">Rust · GPUI · 2026 年</div>
+            <div class="links">
+              <a class="main" href="https://github.com/timeroute/wslc-desktop" target="_blank" rel="noopener noreferrer"
+                >GitHub 仓库</a
+              >
+              <a href="https://timeroute.github.io/wslc-desktop-website/" target="_blank" rel="noopener noreferrer"
+                >项目介绍</a
+              >
+            </div>
+          </article>
+
+          <article class="card" data-cat="data desktop">
+            <div class="card-top"><span class="kind">科学数据 · 最新</span><span class="stars">★ 2</span></div>
+            <h3>scidata-studio</h3>
+            <p>
+              跨平台科学数据分析与可视化桌面软件：NetCDF / HDF5 / GRIB 读写与多维切片，内置 Rust
+              绘图引擎，画曲线图与热力图。
+            </p>
+            <div class="meta">Rust · 2026 年 12 月</div>
+            <div class="links">
+              <a class="main" href="https://github.com/timeroute/scidata-studio" target="_blank" rel="noopener noreferrer"
+                >GitHub 仓库</a
+              >
+              <a href="https://timeroute.github.io/scidata-studio/" target="_blank" rel="noopener noreferrer">项目主页</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="data">
+            <div class="card-top"><span class="kind">科学数据</span><span class="stars">在线版</span></div>
+            <h3>sciview</h3>
+            <p>查看 NetCDF / HDF5 的属性、维度和变量，并绘制一维、二维图。浏览器里就能打开看，不用装桌面软件。</p>
+            <div class="meta">TypeScript · 2026 年</div>
+            <div class="links">
+              <a class="main" href="https://sci.spaceroute.cn/" target="_blank" rel="noopener noreferrer">在线版</a>
+              <a href="https://github.com/timeroute/sciview" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+            </div>
+          </article>
+
+          <article class="card" data-cat="map">
+            <div class="card-top"><span class="kind">地图 · Star 最高</span><span class="stars">★ 39</span></div>
+            <h3>flutter_with_map</h3>
+            <p>在 Flutter 里用 AndroidView 显示原生地图 SDK。2019 年的项目，至今是仓库里 Star 最多的一个。</p>
+            <div class="meta">Java · Flutter · 2019 年</div>
+            <div class="links">
+              <a
+                class="main"
+                href="https://github.com/timeroute/flutter_with_map"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub 仓库</a
+              >
+            </div>
+          </article>
+
+          <article class="card" data-cat="data">
+            <div class="card-top"><span class="kind">科学数据</span><span class="stars">★ 2</span></div>
+            <h3>gaofen-parser</h3>
+            <p>解析遥感卫星（高分系列）原始数据，把卫星下传的原始码流拆成能用的数据。</p>
+            <div class="meta">Python · 2021 年</div>
+            <div class="links">
+              <a class="main" href="https://github.com/timeroute/gaofen-parser" target="_blank" rel="noopener noreferrer"
+                >GitHub 仓库</a
+              >
+            </div>
+          </article>
+
+          <article class="card" data-cat="map">
+            <div class="card-top"><span class="kind">地图组件</span><span class="stars">2025</span></div>
+            <h3>mapjar-vue</h3>
+            <p>基于 mapjar 的 Vue 3 地图组件——MapVue 之后，地图组件这条线的又一次尝试。</p>
+            <div class="meta">Vue · 2025 年</div>
+            <div class="links">
+              <a class="main" href="https://github.com/timeroute/mapjar-vue" target="_blank" rel="noopener noreferrer"
+                >GitHub 仓库</a
+              >
+            </div>
+          </article>
+
+          <article class="card" data-cat="other">
+            <div class="card-top"><span class="kind">文档翻译 · 早期</span><span class="stars">★ 23</span></div>
+            <h3>Sanic 中文文档</h3>
+            <p>更早写过的东西：把 Sanic 框架的文档译成中文。2018 年建仓，是公开仓库里最早的一个。</p>
+            <div class="meta">JavaScript · 2018 年</div>
+            <div class="links">
+              <a class="main" href="https://github.com/timeroute/sanic-cn" target="_blank" rel="noopener noreferrer"
+                >GitHub 仓库</a
+              >
+            </div>
+          </article>
+        </div>
+
+        <p class="more">
+          还有 SpaceWeather（空间天气，Dart）等小项目，全部 22 个公开仓库在
+          <a href="https://github.com/timeroute?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub 仓库列表</a>
+          里。
+        </p>
+      </section>
+
+      <section id="stack">
+        <div class="sec-head"><span class="no">03</span><h2>技术栈</h2></div>
+        <p class="sec-sub">像图例一样列：每一行是一种地物，右边是它在图上的符号。</p>
+        <div class="legend">
+          <div class="legend-row">
+            <div class="k"><span class="swatch sw-map"></span>前端</div>
+            <div class="v"><span>Vue 3</span><span>TypeScript</span><span>Next.js</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="k"><span class="swatch sw-data"></span>地图与数据</div>
+            <div class="v"><span>Mapbox GL</span><span>WebGL</span><span>GeoJSON</span><span>NetCDF / HDF5</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="k"><span class="swatch sw-desk"></span>桌面</div>
+            <div class="v"><span>Rust</span><span>GPUI</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="k"><span class="swatch sw-other"></span>其他</div>
+            <div class="v"><span>Flutter</span><span>Python</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="track">
+        <div class="sec-head"><span class="no">04</span><h2>轨迹</h2></div>
+        <p class="sec-sub">从加入 GitHub 到现在，公开仓库留下的航迹点。</p>
+        <ol class="track">
+          <li>
+            <span class="yr">2015</span><span class="dot"></span
+            ><span class="what"
+              ><b>加入 GitHub</b>，账号
+              <a href="https://github.com/timeroute" target="_blank" rel="noopener noreferrer">@timeroute</a></span
+            >
           </li>
-
-          <li class="work">
-            <span class="idx">02</span>
-            <div>
-              <h3>
-                <a href="https://github.com/timeroute/wslc-desktop" rel="noopener noreferrer">WSLc Desktop</a>
-              </h3>
-              <p>
-                Windows 上的 WSL 容器管理器，用 Rust 和 GPUI 写的。容器、镜像和卷在单独的会话里，不和默认的 wslc 混在一起。
-              </p>
-              <p class="meta">Rust · GPUI</p>
-              <p class="more">
-                <a href="https://timeroute.github.io/wslc-desktop-website/" rel="noopener noreferrer">介绍</a>
-              </p>
-            </div>
+          <li>
+            <span class="yr">2018</span><span class="dot"></span
+            ><span class="what"
+              ><b
+                ><a href="https://github.com/timeroute/sanic-cn" target="_blank" rel="noopener noreferrer"
+                  >Sanic 中文文档</a
+                ></b
+              >
+              · 翻译与文档</span
+            >
           </li>
-
-          <li class="work">
-            <span class="idx">03</span>
-            <div>
-              <h3>
-                <a href="https://github.com/timeroute/sciview" rel="noopener noreferrer">sciview</a>
-              </h3>
-              <p>查看 NetCDF 和 HDF5：属性、维度、变量，以及一维、二维图。</p>
-              <p class="meta">TypeScript</p>
-              <p class="more">
-                <a href="https://sci.spaceroute.cn/" rel="noopener noreferrer">查看器</a>
-              </p>
-            </div>
+          <li>
+            <span class="yr">2019</span><span class="dot"></span
+            ><span class="what"
+              ><b
+                ><a href="https://github.com/timeroute/flutter_with_map" target="_blank" rel="noopener noreferrer"
+                  >flutter_with_map</a
+                ></b
+              >
+              · Flutter 里嵌原生地图</span
+            >
           </li>
-
-          <li class="work">
-            <span class="idx">04</span>
-            <div>
-              <h3>
-                <a href="https://github.com/timeroute/mapjar-vue" rel="noopener noreferrer">mapjar-vue</a>
-              </h3>
-              <p>
-                给 <a href="https://github.com/pzq123456/mapjar" rel="noopener noreferrer">mapjar</a> 写的 Vue 3 组件，用来放瓦片、矢量和 GeoJSON。
-              </p>
-              <p class="meta">Vue 3</p>
-            </div>
+          <li>
+            <span class="yr">2021</span><span class="dot"></span
+            ><span class="what"
+              ><b
+                ><a href="https://github.com/timeroute/gaofen-parser" target="_blank" rel="noopener noreferrer"
+                  >gaofen-parser</a
+                ></b
+              >
+              · 遥感卫星原始数据解析</span
+            >
           </li>
-
-          <li class="work">
-            <span class="idx">05</span>
-            <div>
-              <h3>
-                <a href="https://github.com/timeroute/gaofen-parser" rel="noopener noreferrer">gaofen-parser</a>
-              </h3>
-              <p>解析遥感卫星的原始数据。</p>
-              <p class="meta">Python</p>
-            </div>
+          <li>
+            <span class="yr">2022</span><span class="dot"></span
+            ><span class="what"
+              ><b
+                ><a href="https://github.com/timeroute/mapvue" target="_blank" rel="noopener noreferrer">MapVue</a></b
+              >
+              · Vue 3 的 Mapbox GL 组件库</span
+            >
           </li>
-
-          <li class="work">
-            <span class="idx">06</span>
-            <div>
-              <h3>
-                <a href="https://github.com/timeroute/flutter_with_map" rel="noopener noreferrer">flutter_with_map</a>
-              </h3>
-              <p>在 Flutter 里用 AndroidView 显示原生地图。</p>
-              <p class="meta">Flutter · Android</p>
-            </div>
+          <li>
+            <span class="yr">2025</span><span class="dot"></span
+            ><span class="what"
+              ><b
+                ><a href="https://github.com/timeroute/mapjar-vue" target="_blank" rel="noopener noreferrer"
+                  >mapjar-vue</a
+                ></b
+              >
+              · 地图组件的新尝试</span
+            >
+          </li>
+          <li>
+            <span class="yr">2026</span><span class="dot"></span
+            ><span class="what"
+              ><b
+                ><a href="https://github.com/timeroute/sciview" target="_blank" rel="noopener noreferrer">sciview</a></b
+              >
+              →
+              <b
+                ><a href="https://github.com/timeroute/wslc-desktop" target="_blank" rel="noopener noreferrer"
+                  >WSLc Desktop</a
+                ></b
+              >
+              →
+              <b
+                ><a href="https://github.com/timeroute/scidata-studio" target="_blank" rel="noopener noreferrer"
+                  >scidata-studio</a
+                ></b
+              >
+              · 科学数据与 Rust 桌面工具</span
+            >
           </li>
         </ol>
-      </main>
-    </div>
+      </section>
+
+      <section id="contact">
+        <div class="sec-head"><span class="no">05</span><h2>联系</h2></div>
+        <div class="contact">
+          <h3>聊聊地图、数据，或者桌面工具</h3>
+          <p>项目问题可以直接去对应仓库开 issue；其他事，邮件最稳妥。</p>
+          <div class="row">
+            <span class="email" id="emailText">chinesejar@gmail.com</span>
+            <button class="btn primary" type="button" id="copyBtn">复制邮箱</button>
+            <a class="btn" href="mailto:chinesejar@gmail.com">写邮件</a>
+            <a class="btn" href="https://github.com/timeroute" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <p class="copied" id="copyNote" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>朱嘉 · Jar · @timeroute — 北京</span>
+        <span
+          >资料与 Star 数来自
+          <a href="https://github.com/timeroute" target="_blank" rel="noopener noreferrer">github.com/timeroute</a>，2026
+          年 12 月 23 日</span
+        >
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
   </body>
 </html>
